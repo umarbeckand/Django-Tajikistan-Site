@@ -1,0 +1,246 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Таджикистан — Главная{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Добро пожаловать в Таджикистан</h1>
+    <p>Откройте для себя страну величественных гор, древней истории и уникальной культуры. Здесь переплетаются традиции Великого Шёлкового пути и современность.</p>
+    <a href="{% url 'about' %}" class="btn">Узнать больше</a>
+</section>
+
+<!-- Facts Section -->
+<section>
+    <div class="section-title">
+        <h2>Таджикистан в цифрах</h2>
+    </div>
+    <div class="facts-grid">
+        <div class="fact-item">
+            <div class="fact-value">143,1 тыс. км²</div>
+            <div class="fact-label">Площадь страны</div>
+        </div>
+        <div class="fact-item">
+            <div class="fact-value">~10 млн</div>
+            <div class="fact-label">Население</div>
+        </div>
+        <div class="fact-item">
+            <div class="fact-value">93%</div>
+            <div class="fact-label">Горная местность</div>
+        </div>
+        <div class="fact-item">
+            <div class="fact-value">7495 м</div>
+            <div class="fact-label">Пик Исмаила Сомони</div>
+        </div>
+        <div class="fact-item">
+            <div class="fact-value">3000+ лет</div>
+            <div class="fact-label">История цивилизации</div>
+        </div>
+        <div class="fact-item">
+            <div class="fact-value">4</div>
+            <div class="fact-label">Объекта ЮНЕСКО</div>
+        </div>
+    </div>
+</section>
+
+<!-- Cities Section -->
+<section>
+    <div class="section-title">
+        <h2>Города Таджикистана</h2>
+    </div>
+    <div class="grid">
+        {% for city in cities %}
+        <div class="card">
+            <div class="card-image">
+                {% if city.image %}
+                <img src="{{ city.image.url }}" alt="{{ city.name }}">
+                {% else %}
+                🏙️
+                {% endif %}
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">{{ city.name }}</h3>
+                <p class="card-text">{{ city.description|truncatewords:20 }}</p>
+                <a href="{% url 'city_detail' city.slug %}" class="btn" style="margin-top: 15px;">Подробнее</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="card">
+            <div class="card-image">🏛️</div>
+            <div class="card-content">
+                <h3 class="card-title">Душанбе</h3>
+                <p class="card-text">Столица и крупнейший город Таджикистана. Современный мегаполис с богатой культурной жизнью.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">🏔️</div>
+            <div class="card-content">
+                <h3 class="card-title">Худжанд</h3>
+                <p class="card-text">Древний город на Великом Шёлковом пути, второй по величине в стране.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">🏰</div>
+            <div class="card-content">
+                <h3 class="card-title">Хатлонская область</h3>
+                <p class="card-text">Регион с богатым историческим наследием и живописными пейзажами.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="{% url 'city_list' %}" class="btn">Все города</a>
+    </div>
+</section>
+
+<!-- UNESCO Attractions -->
+<section>
+    <div class="section-title">
+        <h2>Объекты ЮНЕСКО</h2>
+    </div>
+    <div class="grid">
+        {% for attraction in featured_attractions %}
+        <div class="card">
+            <div class="card-image">
+                {% if attraction.image %}
+                <img src="{{ attraction.image.url }}" alt="{{ attraction.name }}">
+                {% else %}
+                🏛️
+                {% endif %}
+            </div>
+            <div class="card-content">
+                <span class="badge badge-unesco">ЮНЕСКО</span>
+                <h3 class="card-title">{{ attraction.name }}</h3>
+                <p class="card-text">{{ attraction.description|truncatewords:15 }}</p>
+                <a href="{% url 'attraction_detail' attraction.slug %}" class="btn" style="margin-top: 15px;">Подробнее</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="card">
+            <div class="card-image">🏛️</div>
+            <div class="card-content">
+                <span class="badge badge-unesco">ЮНЕСКО</span>
+                <h3 class="card-title">Саразм</h3>
+                <p class="card-text">Древнее протогородское поселение бронзового века (IV—III тыс. до н.э.)</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">🕌</div>
+            <div class="card-content">
+                <span class="badge badge-unesco">ЮНЕСКО</span>
+                <h3 class="card-title">Таджикский национальный парк</h3>
+                <p class="card-text">Один из крупнейших национальных парков Центральной Азии.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">🛣️</div>
+            <div class="card-content">
+                <span class="badge badge-unesco">ЮНЕСКО</span>
+                <h3 class="card-title">Великий Шёлковый путь</h3>
+                <p class="card-text">Сеть маршрутов, связавших Восток и Запад на протяжении веков.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Culture Section -->
+<section>
+    <div class="section-title">
+        <h2>Культура и традиции</h2>
+    </div>
+    <div class="grid">
+        {% for article in culture_articles %}
+        <div class="card">
+            <div class="card-image">
+                {% if article.image %}
+                <img src="{{ article.image.url }}" alt="{{ article.title }}">
+                {% else %}
+                🎭
+                {% endif %}
+            </div>
+            <div class="card-content">
+                <span class="badge">{{ article.get_category_display }}</span>
+                <h3 class="card-title">{{ article.title }}</h3>
+                <p class="card-text">{{ article.content|truncatewords:20 }}</p>
+                <a href="{% url 'culture_article' article.slug %}" class="btn" style="margin-top: 15px;">Читать</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="card">
+            <div class="card-image">🍽️</div>
+            <div class="card-content">
+                <span class="badge">Кухня</span>
+                <h3 class="card-title">Таджикская кухня</h3>
+                <p class="card-text">Плов, курутоб, лепёшки и другие традиционные блюда, передающиеся из поколения в поколение.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">💃</div>
+            <div class="card-content">
+                <span class="badge">Музыка</span>
+                <h3 class="card-title">Традиционные танцы</h3>
+                <p class="card-text">Узбекский и таджикский танец, отражающий дух народа и его историю.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">🎨</div>
+            <div class="card-content">
+                <span class="badge">Ремесла</span>
+                <h3 class="card-title">Гончарное искусство</h3>
+                <p class="card-text">Традиционное ремесло, известное своей уникальной техникой и орнаментами.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="{% url 'culture' %}" class="btn">Вся культура</a>
+    </div>
+</section>
+
+<!-- History Preview -->
+<section>
+    <div class="section-title">
+        <h2>Исторические эпохи</h2>
+    </div>
+    <div class="timeline">
+        {% for period in history_periods %}
+        <div class="timeline-item">
+            <div class="timeline-date">{{ period.year_range }}</div>
+            <h3 class="timeline-title">{{ period.title }}</h3>
+            <p class="timeline-content">{{ period.content|truncatewords:30 }}</p>
+            <a href="{% url 'history_period' period.slug %}" style="color: #006400;">Подробнее →</a>
+        </div>
+        {% empty %}
+        <div class="timeline-item">
+            <div class="timeline-date">IV—III тыс. до н.э.</div>
+            <h3 class="timeline-title">Древность</h3>
+            <p class="timeline-content">Появление первых поселений на территории Таджикистана, зарождение Согдианы.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">VI—IV вв. до н.э.</div>
+            <h3 class="timeline-title">Ахемениды и Александр Македонский</h3>
+            <p class="timeline-content">Вхождение в состав Персидской империи и поход Александра Македонского.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">VIII—XIII вв.</div>
+            <h3 class="timeline-title">Золотой век Согдианы</h3>
+            <p class="timeline-content">Расцвет торговли по Великому Шёлковому пути, развитие науки и культуры.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">1868—1924</div>
+            <h3 class="timeline-title">Российская империя и СССР</h3>
+            <p class="timeline-content">Вхождение в состав Российской империи, затем СССР.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">1991 — настоящее время</div>
+            <h3 class="timeline-title">Независимость</h3>
+            <p class="timeline-content">Провозглашение независимости Таджикистана 9 сентября 1991 года.</p>
+        </div>
+        {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="{% url 'history' %}" class="btn">Полная история</a>
+    </div>
+</section>
+{% endblock %}

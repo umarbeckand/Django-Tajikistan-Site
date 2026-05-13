@@ -1,0 +1,149 @@
+{% extends 'main/base.html' %}
+
+{% block title %}История Таджикистана{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <h1>История Таджикистана</h1>
+    <p>От древних цивилизаций до современности</p>
+</div>
+
+<div class="detail-content" style="margin-bottom: 40px;">
+    <p>
+        История Таджикистана — это история древнейших цивилизаций Центральной Азии. 
+        На этой земле зародилась Согдиана — процветающее государство Великого Шёлкового пути, 
+        здесь проходили армии Александра Македонского и Чингисхана, здесь расцветала наука 
+        и культура в эпоху Саманидов.
+    </p>
+</div>
+
+<div class="section-title">
+    <h2>Исторические периоды</h2>
+</div>
+
+<div class="timeline">
+    {% for period in periods %}
+    <div class="timeline-item">
+        <div class="timeline-date">{{ period.year_range }}</div>
+        <h3 class="timeline-title">{{ period.title }}</h3>
+        <p class="timeline-content">{{ period.content|truncatewords:40 }}</p>
+        <a href="{% url 'history_period' period.slug %}" style="color: #006400;">Подробнее →</a>
+    </div>
+    {% empty %}
+    <!-- Default history periods if database is empty -->
+    <div class="timeline-item">
+        <div class="timeline-date">IV—III тыс. до н.э.</div>
+        <h3 class="timeline-title">Древнейшие цивилизации</h3>
+        <p class="timeline-content">
+            На территории Таджикистана появляются первые поселения земледельцев и скотоводов. 
+            Археологические находки в Саразме свидетельствуют о развитой культуре бронзового века 
+            с собственной письменностью и торговыми связями с Месопотамией и Индией.
+        </p>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-date">VI—IV вв. до н.э.</div>
+        <h3 class="timeline-title">Ахемениды и Александр Македонский</h3>
+        <p class="timeline-content">
+            Территория Согды входит в состав Персидской империи Ахеменидов. В 329 году до н.э. 
+            Александр Македонский завоёвывает Согдиану, основывает города Александрия Эсхата 
+            (современный Худжанд) и другие.
+        </p>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-date">IV в. до н.э. — VIII в. н.э.</div>
+        <h3 class="timeline-title">Эллинистический период и царства</h3>
+        <p class="timeline-content">
+            После смерти Александра Македонского Согдиана входит в состав Греко-Бактрийского 
+            и Кушанского царств. Развивается торговля по Великому Шёлковому пути, 
+            распространяется буддизм и зороастризм.
+        </p>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-date">VIII—XIII вв.</div>
+        <h3 class="timeline-title">Золотой век исламской культуры</h3>
+        <p class="timeline-content">
+            Арабское завоевание приносит ислам. В IX—X веках при династии Саманидов наступает 
+            «золотой век» персидской культуры. Рождается новоперсидский язык (фарси), 
+            творят великие поэты Рудаки и Фирдоуси, учёные Ибн Сино и Аль-Хорезми.
+        </p>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-date">XIII—XVI вв.</div>
+        <h3 class="timeline-title">Монгольское нашествие и Тимуриды</h3>
+        <p class="timeline-content">
+            В 1219—1221 годах Чингисхан разрушает города Согды. Позже регион входит в состав 
+            империи Тимуридов, при которых происходит культурный подъём. Строятся знаменитые 
+            архитектурные памятники Самарканда и Бухары.
+        </p>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-date">XVI—XIX вв.</div>
+        <h3 class="timeline-title">Бухарский эмират и кокандское ханство</h3>
+        <p class="timeline-content">
+            Территория современного Таджикистана делится между Бухарским эмиратом и 
+            Кокандским ханством. Северная часть (Согд) входит в состав Кокандского ханства, 
+            южная — Бухарского эмирата.
+        </p>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-date">1868—1924</div>
+        <h3 class="timeline-title">Российская империя</h3>
+        <p class="timeline-content">
+            В 1868 году Средняя Азия вступает в состав Российской империи. Северный Таджикистан 
+            становится частью Туркестанского генерал-губернаторства. Строятся железные дороги, 
+            развивается хлопководство.
+        </p>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-date">1924—1991</div>
+        <h3 class="timeline-title">Советский период</h3>
+        <p class="timeline-content">
+            В 1924 году образуется Таджикская АССР в составе Узбекской ССР, в 1929 году — 
+            Таджикская ССР. Проводится индустриализация, строятся ГЭС, развивается образование 
+            и здравоохранение. В 1990 году принимается Декларация о государственном суверенитете.
+        </p>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-date">1991 — настоящее время</div>
+        <h3 class="timeline-title">Независимость</h3>
+        <p class="timeline-content">
+            9 сентября 1991 года Таджикистан провозглашает независимость. Первым президентом 
+            становится Рахмон Набиев. В 1992—1997 годах в стране идёт гражданская война. 
+            С 1994 года президентом является Эмомали Рахмон, под руководством которого 
+            страна восстанавливается и развивается.
+        </p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="section-title" style="margin-top: 50px;">
+    <h2>Ключевые исторические личности</h2>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <div class="card-image">📜</div>
+        <div class="card-content">
+            <h3 class="card-title">Рудаки</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">859—941 гг.</p>
+            <p class="card-text">Основоположник персидской поэзии, «отец таджикской литературы». Придворный поэт Саманидов.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">📚</div>
+        <div class="card-content">
+            <h3 class="card-title">Ибн Сино (Авиценна)</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">980—1037 гг.</p>
+            <p class="card-text">Величайший учёный средневековья, философ, врач. Родился недалеко от Бухары.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">📖</div>
+        <div class="card-content">
+            <h3 class="card-title">Фирдоуси</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">940—1020 гг.</p>
+            <p class="card-text">Автор эпоса «Шахнаме» — величайшего произведения персидской литературы.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

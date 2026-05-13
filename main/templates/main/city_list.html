@@ -1,0 +1,87 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Города Таджикистана{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <h1>Города Таджикистана</h1>
+    <p>От древних оазисов Шёлкового пути до современных мегаполисов</p>
+</div>
+
+<div class="grid">
+    {% for city in cities %}
+    <div class="card">
+        <div class="card-image">
+            {% if city.image %}
+            <img src="{{ city.image.url }}" alt="{{ city.name }}">
+            {% else %}
+            🏙️
+            {% endif %}
+        </div>
+        <div class="card-content">
+            {% if city.is_capital %}
+            <span class="badge" style="background-color: #FFD700; color: #8B4513;">Столица</span>
+            {% endif %}
+            <h3 class="card-title">{{ city.name }}</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">
+                📍 {{ city.region }}
+                {% if city.population %}| 👥 {{ city.population|default:"" }} чел.{% endif %}
+            </p>
+            <p class="card-text">{{ city.description|truncatewords:25 }}</p>
+            <a href="{% url 'city_detail' city.slug %}" class="btn" style="margin-top: 15px;">Подробнее</a>
+        </div>
+    </div>
+    {% empty %}
+    <!-- Default cities if database is empty -->
+    <div class="card">
+        <div class="card-image">🏛️</div>
+        <div class="card-content">
+            <span class="badge" style="background-color: #FFD700; color: #8B4513;">Столица</span>
+            <h3 class="card-title">Душанбе</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">📍 Районы республиканского подчинения | 👥 ~1 млн чел.</p>
+            <p class="card-text">Столица и крупнейший город Таджикистана. Расположена на берегах реки Варзоб. Современный город с широкими проспектами, парками и фонтанами.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🏔️</div>
+        <div class="card-content">
+            <h3 class="card-title">Худжанд</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">📍 Согдийская область | 👥 ~180 тыс. чел.</p>
+            <p class="card-text">Второй по величине город страны, древний оазис на Великом Шёлковом пути. Известен своим историческим центром и крепостью.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🏰</div>
+        <div class="card-content">
+            <h3 class="card-title">Куляб</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">📍 Хатлонская область | 👥 ~100 тыс. чел.</p>
+            <p class="card-text">Древний город с богатой историей, расположенный в долине реки Кофарнихон. Центр Кулябской области.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🌄</div>
+        <div class="card-content">
+            <h3 class="card-title">Курган-Тюбе</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">📍 Хатлонская область | 👥 ~75 тыс. чел.</p>
+            <p class="card-text">Административный центр Хатлонской области, расположенный на юге страны. Важный торговый и культурный центр.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🏔️</div>
+        <div class="card-content">
+            <h3 class="card-title">Хорог</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">📍 ГБАО | 👥 ~30 тыс. чел.</p>
+            <p class="card-text">Столица Горно-Бадахшанской автономной области, расположенная на высоте 2000 м в долине реки Гунт. Ворота Памира.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🏛️</div>
+        <div class="card-content">
+            <h3 class="card-title">Истаравшан</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">📍 Согдийская область | 👥 ~60 тыс. чел.</p>
+            <p class="card-text">Древний город с 2500-летней историей, известный своими ремёслами и архитектурными памятниками.</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ period.title|default:"Исторический период" }} — История Таджикистана{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <h1>{{ period.title|default:"Исторический период" }}</h1>
+    <div class="detail-meta">
+        {% if period.year_range %}
+        <span>📅 {{ period.year_range }}</span>
+        {% endif %}
+        {% if period.period_type %}
+        <span>🏷️ {{ period.get_period_type_display }}</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="detail-content">
+    {% if period.content %}
+    <p>{{ period.content|linebreaks }}</p>
+    {% else %}
+    <p>Информация об историческом периоде скоро будет добавлена.</p>
+    {% endif %}
+</div>
+
+<div style="text-align: center; margin-top: 40px;">
+    <a href="{% url 'history' %}" class="btn">← К истории страны</a>
+</div>
+{% endblock %}

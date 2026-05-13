@@ -1,0 +1,127 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Культура Таджикистана{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <h1>Культура и традиции</h1>
+    <p>Богатое наследие, передающееся через поколения</p>
+</div>
+
+<div class="detail-content" style="margin-bottom: 40px;">
+    <p>
+        Таджикская культура — это уникальное сочетание древних традиций персидской цивилизации, 
+        исламского наследия и местных обычаев. На протяжении тысячелетий здесь формировались 
+        традиции гостеприимства, ремёсел, музыки и кулинарии, которые живы и по сей день.
+    </p>
+</div>
+
+<div class="section-title">
+    <h2>Статьи о культуре</h2>
+</div>
+
+<div class="grid">
+    {% for article in articles %}
+    <div class="card">
+        <div class="card-image">
+            {% if article.image %}
+            <img src="{{ article.image.url }}" alt="{{ article.title }}">
+            {% else %}
+            🎭
+            {% endif %}
+        </div>
+        <div class="card-content">
+            <span class="badge">{{ article.get_category_display }}</span>
+            <h3 class="card-title">{{ article.title }}</h3>
+            <p class="card-text">{{ article.content|truncatewords:25 }}</p>
+            <a href="{% url 'culture_article' article.slug %}" class="btn" style="margin-top: 15px;">Читать полностью</a>
+        </div>
+    </div>
+    {% empty %}
+    <!-- Default culture articles if database is empty -->
+    <div class="card">
+        <div class="card-image">🍽️</div>
+        <div class="card-content">
+            <span class="badge">Кухня</span>
+            <h3 class="card-title">Таджикская кухня</h3>
+            <p class="card-text">Традиционная кухня Таджикистана славится своим пловом, который готовится по особым рецептам в каждом регионе. Курутоб — блюдо из слоёного теста с йогуртовым соусом — считается национальным достоянием.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">💃</div>
+        <div class="card-content">
+            <span class="badge">Музыка</span>
+            <h3 class="card-title">Традиционные танцы</h3>
+            <p class="card-text">Таджикские танцы отличаются плавностью движений и выразительностью жестов. Танец «Ракс» исполняется на праздниках и свадьбах, отражая радость и красоту жизни.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🎨</div>
+        <div class="card-content">
+            <span class="badge">Ремесла</span>
+            <h3 class="card-title">Гончарное искусство</h3>
+            <p class="card-text">Гончарные изделия из Гиссара и Пенджикента известны своей уникальной техникой и орнаментами. Мастера передают свои секреты из поколения в поколение.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🧵</div>
+        <div class="card-content">
+            <span class="badge">Ремесла</span>
+            <h3 class="card-title">Ткачество ковров</h3>
+            <p class="card-text">Таджикские ковры славятся своими яркими узорами и высоким качеством. Каждый регион имеет свои традиционные орнаменты и цветовые гаммы.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">📚</div>
+        <div class="card-content">
+            <span class="badge">Язык</span>
+            <h3 class="card-title">Таджикский язык</h3>
+            <p class="card-text">Таджикский язык принадлежит к персидской группе индоевропейской семьи. На нём говорят не только в Таджикистане, но и в частях Узбекистана и Афганистана.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🎉</div>
+        <div class="card-content">
+            <span class="badge">Праздники</span>
+            <h3 class="card-title">Навруз</h3>
+            <p class="card-text">Навруз — праздник весеннего равноденствия, отмечаемый 21 марта. Это самый важный праздник в таджикской культуре, символизирующий обновление природы.</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="section-title" style="margin-top: 50px;">
+    <h2>Особенности таджикской культуры</h2>
+</div>
+
+<div class="detail-content">
+    <h3 style="color: #006400; margin: 20px 0 15px;">Гостеприимство</h3>
+    <p>
+        Таджикское гостеприимство — легендарно. Гость считается «посланником Бога», и хозяин 
+        делает всё возможное, чтобы гость чувствовал себя как дома. Традиционное приветствие 
+        сопровождается рукопожатием и приглашением выпить чая.
+    </p>
+    
+    <h3 style="color: #006400; margin: 20px 0 15px;">Семейные традиции</h3>
+    <p>
+        Семья играет центральную роль в таджикском обществе. Уважение к старшим, забота о детях 
+        и поддержка родственников — фундаментальные ценности. Многие семьи живут большими 
+        общинами, где младшие поколения уважительно относятся к старшим.
+    </p>
+    
+    <h3 style="color: #006400; margin: 20px 0 15px;">Традиционная одежда</h3>
+    <p>
+        Традиционная мужская одежда включает рубаху (длинная рубашка), штаны и тюбетейку 
+        (вышитая шапочка). Женщины носят яркие платья с вышивкой и платки. На праздниках 
+        и свадьбах принято надевать национальные костюмы.
+    </p>
+    
+    <h3 style="color: #006400; margin: 20px 0 15px;">Музыка и поэзия</h3>
+    <p>
+        Таджикская музыкальная традиция включает классическую шашмақом — сложное вокально-инструментальное 
+        искусство, включённое в список нематериального культурного наследия ЮНЕСКО. 
+        Поэзия всегда занимала особое место в культуре, начиная с великих поэтов 
+        Рудаки и Фирдоуси.
+    </p>
+</div>
+{% endblock %}

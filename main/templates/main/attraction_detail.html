@@ -1,0 +1,39 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ attraction.name|default:"Достопримечательность" }} — Таджикистан{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <h1>{{ attraction.name|default:"Достопримечательность" }}</h1>
+    <div class="detail-meta">
+        {% if attraction.city %}
+        <span>📍 {{ attraction.city.name }}</span>
+        {% endif %}
+        {% if attraction.attraction_type %}
+        <span>🏷️ {{ attraction.get_attraction_type_display }}</span>
+        {% endif %}
+        {% if attraction.is_unesco %}
+        <span style="color: #FFD700;">⭐ Объект ЮНЕСКО</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="detail-content">
+    {% if attraction.description %}
+    <p>{{ attraction.description|linebreaks }}</p>
+    {% else %}
+    <p>Информация о достопримечательности скоро будет добавлена.</p>
+    {% endif %}
+    
+    {% if attraction.location %}
+    <div style="margin-top: 30px; padding: 20px; background: #f8f8f8; border-radius: 10px;">
+        <h3 style="color: #006400; margin-bottom: 10px;">📍 Местоположение</h3>
+        <p>{{ attraction.location }}</p>
+    </div>
+    {% endif %}
+</div>
+
+<div style="text-align: center; margin-top: 40px;">
+    <a href="{% url 'attraction_list' %}" class="btn">← К списку достопримечательностей</a>
+</div>
+{% endblock %}

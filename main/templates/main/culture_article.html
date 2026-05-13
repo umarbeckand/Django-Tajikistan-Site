@@ -1,0 +1,29 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ article.title|default:"Статья" }} — Культура Таджикистана{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <h1>{{ article.title|default:"Статья о культуре" }}</h1>
+    <div class="detail-meta">
+        {% if article.category %}
+        <span>🏷️ {{ article.get_category_display }}</span>
+        {% endif %}
+        {% if article.created_at %}
+        <span>📅 {{ article.created_at|date:"d.m.Y" }}</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="detail-content">
+    {% if article.content %}
+    <p>{{ article.content|linebreaks }}</p>
+    {% else %}
+    <p>Содержание статьи скоро будет добавлено.</p>
+    {% endif %}
+</div>
+
+<div style="text-align: center; margin-top: 40px;">
+    <a href="{% url 'culture' %}" class="btn">← К разделу культуры</a>
+</div>
+{% endblock %}

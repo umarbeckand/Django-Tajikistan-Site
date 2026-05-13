@@ -1,0 +1,61 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ city.name|default:"Город" }} — Таджикистан{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <h1>{{ city.name|default:"Город Таджикистана" }}</h1>
+    <div class="detail-meta">
+        {% if city.region %}
+        <span>📍 {{ city.region }}</span>
+        {% endif %}
+        {% if city.population %}
+        <span>👥 Население: {{ city.population }} чел.</span>
+        {% endif %}
+        {% if city.is_capital %}
+        <span style="color: #FFD700;">⭐ Столица</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="detail-content">
+    {% if city.description %}
+    <p>{{ city.description|linebreaks }}</p>
+    {% else %}
+    <p>Информация о городе скоро будет добавлена.</p>
+    {% endif %}
+</div>
+
+<!-- Attractions in this city -->
+{% if attractions %}
+<div class="section-title" style="margin-top: 50px;">
+    <h2>Достопримечательности</h2>
+</div>
+<div class="grid">
+    {% for attraction in attractions %}
+    <div class="card">
+        <div class="card-image">
+            {% if attraction.image %}
+            <img src="{{ attraction.image.url }}" alt="{{ attraction.name }}">
+            {% else %}
+            🏛️
+            {% endif %}
+        </div>
+        <div class="card-content">
+            {% if attraction.is_unesco %}
+            <span class="badge badge-unesco">ЮНЕСКО</span>
+            {% endif %}
+            <span class="badge">{{ attraction.get_attraction_type_display }}</span>
+            <h3 class="card-title">{{ attraction.name }}</h3>
+            <p class="card-text">{{ attraction.description|truncatewords:20 }}</p>
+            <a href="{% url 'attraction_detail' attraction.slug %}" class="btn" style="margin-top: 15px;">Подробнее</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div style="text-align: center; margin-top: 40px;">
+    <a href="{% url 'city_list' %}" class="btn">← К списку городов</a>
+</div>
+{% endblock %}

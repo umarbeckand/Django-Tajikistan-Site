@@ -1,0 +1,95 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Достопримечательности Таджикистана{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <h1>Достопримечательности</h1>
+    <p>От древних памятников до природных чудес</p>
+</div>
+
+<div class="grid">
+    {% for attraction in attractions %}
+    <div class="card">
+        <div class="card-image">
+            {% if attraction.image %}
+            <img src="{{ attraction.image.url }}" alt="{{ attraction.name }}">
+            {% else %}
+            🏛️
+            {% endif %}
+        </div>
+        <div class="card-content">
+            {% if attraction.is_unesco %}
+            <span class="badge badge-unesco">ЮНЕСКО</span>
+            {% endif %}
+            <span class="badge">{{ attraction.get_attraction_type_display }}</span>
+            <h3 class="card-title">{{ attraction.name }}</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">
+                📍 {{ attraction.city.name }}
+            </p>
+            <p class="card-text">{{ attraction.description|truncatewords:25 }}</p>
+            <a href="{% url 'attraction_detail' attraction.slug %}" class="btn" style="margin-top: 15px;">Подробнее</a>
+        </div>
+    </div>
+    {% empty %}
+    <!-- Default attractions if database is empty -->
+    <div class="card">
+        <div class="card-image">🏛️</div>
+        <div class="card-content">
+            <span class="badge badge-unesco">ЮНЕСКО</span>
+            <span class="badge">История</span>
+            <h3 class="card-title">Саразм</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">📍 Пенджикент</p>
+            <p class="card-text">Древнее протогородское поселение эпохи бронзы (IV—III тыс. до н.э.). Одно из древнейших поселений в Центральной Азии.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🕌</div>
+        <div class="card-content">
+            <span class="badge badge-unesco">ЮНЕСКО</span>
+            <span class="badge">Природа</span>
+            <h3 class="card-title">Таджикский национальный парк</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">📍 ГБАО</p>
+            <p class="card-text">Один из крупнейших национальных парков Центральной Азии, включающий Памир и Фанские горы.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🏰</div>
+        <div class="card-content">
+            <span class="badge">История</span>
+            <h3 class="card-title">Крепость Худжанд</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">📍 Худжанд</p>
+            <p class="card-text">Древняя крепость, основанная Александром Македонским. Исторический центр города на Великом Шёлковом пути.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🏔️</div>
+        <div class="card-content">
+            <span class="badge">Природа</span>
+            <h3 class="card-title">Озеро Искандеркуль</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">📍 Айнинский район</p>
+            <p class="card-text">Горное озеро ледникового происхождения на высоте 2195 м. Одно из красивейших озёр Таджикистана.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🛣️</div>
+        <div class="card-content">
+            <span class="badge badge-unesco">ЮНЕСКО</span>
+            <span class="badge">История</span>
+            <h3 class="card-title">Великий Шёлковый путь</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">📍 Вся страна</p>
+            <p class="card-text">Сеть древних торговых маршрутов, проходивших через территорию Таджикистана.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-image">🏛️</div>
+        <div class="card-content">
+            <span class="badge">Архитектура</span>
+            <h3 class="card-title">Мечеть Хазрати Шах</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">📍 Душанбе</p>
+            <p class="card-text">Крупнейшая мечеть Центральной Азии, вмещающая до 120 тысяч верующих.</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
